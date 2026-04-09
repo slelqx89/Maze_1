@@ -1,0 +1,313 @@
+/* style.css – Стилі для гри "Лабіринт"
+   Темна естетика, плавні ефекти, картки та сучасний дизайн */
+
+/* === Глобальні змінні та скидання === */
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-card: #16213e;
+    --accent-green: #2ecc71;
+    --accent-green-dark: #27ae60;
+    --accent-gold: #f1c40f;
+    --text-light: #f0f0f0;
+    --border-glow: rgba(46, 204, 113, 0.4);
+    --leaderboard-bg: #0f0f1a;
+    --canvas-border: #2c3e50;
+    --danger-btn: #e67e22;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* запобігає виділенню тексту при кліках на кнопках */
+}
+
+body {
+    background: var(--bg-dark);
+    font-family: 'Segoe UI', 'Poppins', 'Orbitron', 'Roboto', monospace;
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    margin: 0;
+    background-image: radial-gradient(circle at 10% 20%, rgba(46, 204, 113, 0.05) 0%, rgba(26, 26, 46, 1) 90%);
+}
+
+/* Головний контейнер гри – темна картка з тінню */
+.game-wrapper {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    transition: all 0.2s;
+}
+
+.game-container {
+    background: rgba(22, 33, 62, 0.7);
+    backdrop-filter: blur(2px);
+    border-radius: 48px;
+    padding: 25px 25px 30px;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    transition: transform 0.2s;
+}
+
+/* Заголовок гри */
+.game-title {
+    text-align: center;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #2ecc71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    word-break: keep-all;
+}
+
+/* Область полотна (canvas) */
+.canvas-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 24px;
+    box-shadow: 0 0 0 4px #0a0f1e, 0 0 0 8px var(--canvas-border), 0 15px 25px rgba(0, 0, 0, 0.5);
+    background-color: #0e1a1a;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+/* Панель інформації: картки */
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background: var(--bg-card);
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 32px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+    border-bottom: 2px solid var(--accent-green);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.4);
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    margin-right: 8px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.info-card span:not(.info-icon) {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-green);
+    margin: 0 4px;
+}
+
+/* Кнопки вибору складності та кнопка скидання */
+.difficulty-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.diff-btn, .reset-btn {
+    background: #0f212e;
+    border: none;
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 60px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    font-family: inherit;
+    letter-spacing: 1px;
+    backdrop-filter: blur(2px);
+}
+
+.diff-btn {
+    background: #1e2a3a;
+    border-bottom: 2px solid #2c3e50;
+}
+
+.diff-btn.active {
+    background: var(--accent-green);
+    color: #0a1a1a;
+    box-shadow: 0 0 12px var(--accent-green);
+    border-bottom: 2px solid #f9f9f9;
+}
+
+.diff-btn:hover:not(.active) {
+    background: #2c3e50;
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: var(--danger-btn);
+    border-bottom: 2px solid #d35400;
+}
+
+.reset-btn:hover {
+    background: #f39c12;
+    transform: scale(0.97);
+    box-shadow: 0 5px 12px rgba(230, 126, 34, 0.4);
+}
+
+/* Таблиця рекордів */
+.leaderboard-section {
+    margin-top: 10px;
+    background: rgba(15, 15, 26, 0.7);
+    border-radius: 32px;
+    padding: 16px 12px;
+    backdrop-filter: blur(2px);
+}
+
+.leaderboard-section h3 {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #f1c40f;
+    text-transform: uppercase;
+}
+
+.leaderboard-container {
+    background: var(--leaderboard-bg);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid #2c3e50;
+}
+
+#leaderboardTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+#leaderboardTable thead tr {
+    background: #0a0f18;
+    border-bottom: 2px solid var(--accent-green);
+}
+
+#leaderboardTable th {
+    padding: 12px 6px;
+    font-weight: 700;
+    color: #2ecc71;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#leaderboardTable td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #2c3e50;
+    color: #ddd;
+}
+
+#leaderboardTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#leaderboardTable tbody tr:hover {
+    background: #1e2a2f;
+    transition: 0.1s;
+}
+
+.empty-leaderboard {
+    text-align: center;
+    padding: 28px !important;
+    color: #7f8c8d;
+    font-style: italic;
+    background: #0f0f1a;
+}
+
+/* Статус гри */
+.game-status {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    background: #0f212e80;
+    padding: 10px;
+    border-radius: 60px;
+    color: #b0e0c0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(3px);
+}
+
+/* Адаптивність */
+@media (max-width: 680px) {
+    .game-container {
+        padding: 15px;
+    }
+    canvas {
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+    }
+    .info-card {
+        font-size: 0.8rem;
+        padding: 8px 4px;
+    }
+    .info-card span:not(.info-icon) {
+        font-size: 1.2rem;
+    }
+    .diff-btn, .reset-btn {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+    }
+    .game-title {
+        font-size: 1.7rem;
+    }
+}
+
+/* Додатковий ефект для активної гри */
+canvas:active {
+    cursor: crosshair;
+}
+
+/* Стиль для повідомлення про перемогу */
+.game-status.win {
+    background: #2ecc7133;
+    color: #d4ffb0;
+    text-shadow: 0 0 3px green;
+    font-weight: bold;
+    animation: pulse 0.8s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); letter-spacing: 2px; }
+    100% { transform: scale(1); }
+}

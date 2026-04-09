@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Лабіринт - Збери скарби</title>
+    <!-- Підключення стилів та скриптів -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Додаткові базові стилі на випадок, якщо style.css не завантажиться */
+        body {
+            background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        .game-container {
+            background: #2b2b1f;
+            border-radius: 48px;
+            padding: 20px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="game-container">
+        <h1 class="game-title">🏆 ЛАБІРИНТ СКАРБІВ 🏆</h1>
+        
+        <div class="canvas-area">
+            <canvas id="mazeCanvas" width="600" height="600"></canvas>
+        </div>
+        
+        <div class="info-panel">
+            <div class="info-card">
+                <span class="info-icon">🚶</span>
+                <span id="stepCounter">0</span> кроків
+            </div>
+            <div class="info-card">
+                <span class="info-icon">⏱️</span>
+                <span id="timerDisplay">00:00</span>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🪙</span>
+                <span id="coinScore">0</span> / <span id="totalCoins">0</span>
+            </div>
+        </div>
+        
+        <div class="difficulty-bar">
+            <button data-diff="easy" class="diff-btn active">🌿 Легкий</button>
+            <button data-diff="medium" class="diff-btn">⚡ Середній</button>
+            <button data-diff="hard" class="diff-btn">🔥 Складний</button>
+            <button id="resetGameBtn" class="reset-btn">🔄 Нова гра</button>
+        </div>
+        
+        <div class="leaderboard-section">
+            <h3>🏅 ТАБЛИЦЯ РЕКОРДІВ (найкращі 5)</h3>
+            <div class="leaderboard-container">
+                <table id="leaderboardTable">
+                    <thead>
+                        <tr><th>Рівень</th><th>Кроки</th><th>Час</th><th>Монети</th></tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <tr><td colspan="4" class="empty-leaderboard">— Немає рекордів —</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="game-status" id="gameStatusMsg">🎮 Використовуй стрілки (←↑↓→) або WASD, щоб зібрати всі монети!</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
